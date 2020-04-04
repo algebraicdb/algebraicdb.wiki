@@ -13,8 +13,8 @@
 Retrieve rows from a source, such as a table.
 ```
 SELECT { { row | reference | value } [ AS identifier ] [, ...] }  
-    [FROM {table, select, join}] 
-    [WHERE {expression | identifier: pattern} [, ...]]
+    [ FROM {table, select, join} ]
+    [ WHERE {expression | identifier: pattern} [, ...] ]
 ```
 
 <!--
@@ -50,7 +50,7 @@ RIGHT JOIN table;
 ## Join
 ```
 item JoinType item
-    [ON expression]
+    [ ON expression ]
 
 where item can be one of:
     identifier
@@ -67,12 +67,10 @@ where item can be one of:
 ## Expression
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
 ```
-{
-    value | identifier |
+  { value | identifier |
     expression operator expression |
     expression AND expression |
-    epxression OR expression
-}
+    epxression OR expression }
 ```
 <!--
 ```
