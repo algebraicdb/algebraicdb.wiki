@@ -145,6 +145,7 @@ CREATE TABLE table_name ( [ column_name type [, ...] ] )
 ```
 
 ### Value
+***NOT IMPLEMENTED***: Strings
 ```
 Char | Integer | Double | Bool | Str | VariantValue
 
