@@ -146,6 +146,7 @@ CREATE TABLE table_name ( [ column_name type [, ...] ] )
 
 ### Value
 ***NOT IMPLEMENTED***: Strings
+***NOT IMPLEMENTED***: Nullable values (or corresponding adt, Option/Maybe)
 ```
 Char | Integer | Double | Bool | Str | VariantValue
 
