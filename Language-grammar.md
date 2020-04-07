@@ -62,6 +62,7 @@ where item can be one of:
 
 ## JoinType
 ***NOT IMPLEMENTED***: Everything except inner joins
+
 ```[ LEFT OUT | RIGHT OUTER | FULL OUTER | INNER ] JOIN```
 
 
