@@ -1,5 +1,6 @@
 
 ## Statement
+A database query.
 ```
 { Select | Insert | Delete | CreateTable
 | Update | CreateType | Drop } ;
@@ -48,6 +49,7 @@ RIGHT JOIN table;
 -->
 
 ## Join
+Combine rows from multiple tables
 ```
 item JoinType item
     [ ON expression ]
@@ -67,10 +69,8 @@ where item can be one of:
 ## Expression
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
 ```
-  { value | identifier |
-    expression operator expression |
-    expression AND expression |
-    epxression OR expression }
+  { value | identifier | ( expression ) |
+    expression operator expression }
 ```
 <!--
 ```
@@ -103,7 +103,7 @@ Expr -> Expr1
 ### Operator
 ***NOT IMPLEMENTED***: + -
 ```
-{ = | != | < | <= | > | >= | + | - }
+{ = | != | < | <= | > | >= | + | - | AND | OR }
 ```
 
 
