@@ -68,6 +68,8 @@ where item can be one of:
 
 ## Expression
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
+
+***NOT IMPLEMENTED***: expression AS identifier
 ```
   { value | identifier | ( expression ) |
     expression operator expression }
@@ -117,6 +119,8 @@ INSERT INTO table [ (column_name [, ...]) ]
 ### Delete
 ***NOT IMPLEMENTED***
 <!-- Update -> DELETE FROM Ident WhereClause? -->
+
+Delete rows from a table.
 ```
 DELETE FROM table
     [ WHERE { { Expr | column_name : Pattern } [, ...] } ]
@@ -131,6 +135,7 @@ DROP TABLE table
 ### Update
 ***NOT IMPLEMENTED***
 <!-- Update -> UPDATE Ident SET Comma<Ass> WhereClause? -->
+Update rows in a table.
 ```
 UPDATE table SET
     { column_name = Expr [, ...] }
