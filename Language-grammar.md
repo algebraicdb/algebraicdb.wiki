@@ -12,11 +12,11 @@ A database query.
 ***NOT IMPLEMENTED***: where expression is not just an ident
 
 Retrieve rows from a source, such as a table.
-<pre><code>
+<pre>
 SELECT { { Expression } [ AS <b>identifier</b> ] [, ...] }  
     [ FROM { <b>table</b>, Select, Join} ]
     [ WHERE { Expression | <b>identifier</b>: Pattern } [, ...] ]
-</code></pre>
+</pre>
 
 <!--
 Select -> SELECT Comma<Expr> (FROM SelectFrom)? WhereClause?
@@ -50,7 +50,7 @@ RIGHT JOIN table;
 
 ## Join
 Combine rows from multiple tables
-<pre><code>
+<pre>
 <b>item</b> JoinType <b>item</b>
     [ ON Expression ]
 
@@ -58,7 +58,7 @@ where <b>item</b> can be one of:
     <b>identifier</b>
     Select
     Join
-</code></pre>
+</pre>
 
 ## JoinType
 ***NOT IMPLEMENTED***: Everything except inner joins
@@ -71,9 +71,9 @@ where <b>item</b> can be one of:
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
 
 ***NOT IMPLEMENTED***: Expression AS identifier
-<code><pre>
+<pre>
   { <b>identifier</b> | Value | ( Expression ) | Expression Operator Expression }
-</code></pre>
+</pre>
 <!--
 ```
 Expr3 -> Ident
@@ -111,49 +111,48 @@ Expr -> Expr1
 
 ### Insert
 Insert rows into a table.
-<code><pre>
+<pre>
 INSERT INTO <b>table</b> [ (<b>column_name</b> [, ...]) ]
     { Select | VALUES { ( Expression [, ...] ) [, ...] } }
-</code></pre>
+</pre>
 
 ### Delete
 ***NOT IMPLEMENTED***
 <!-- Update -> DELETE FROM Ident WhereClause? -->
-
-<code><pre>
+<pre>
 DELETE FROM <b>table</b>
     [ WHERE { { Expr | <b>column_name</b> : Pattern } [, ...] } ]
-</code></pre>
+</pre>
 
 ### Drop
 ***NOT IMPLEMENTED***
-<code><pre>
+<pre>
 DROP TABLE <b>table</b>
-</code></pre>
+</pre>
 
 ### Update
 ***NOT IMPLEMENTED***
 <!-- Update -> UPDATE Ident SET Comma<Ass> WhereClause? -->
 Update rows in a table.
-<code><pre>
+<pre>
 UPDATE <b>table</b> SET
     { <b>column_name</b> = Expr [, ...] }
     [ WHERE { Expr | <b>column_name</b> : Pattern } [, ...] ]
-</code></pre>
+</pre>
 
 
 ### CreateTable
-<code><pre>
+<pre>
 CREATE TABLE <b>table_name</b> ( [ <b>column_name</b> <b>type</b> [, ...] ] )
-</code></pre>
+</pre>
 
 ### Value
 ***NOT IMPLEMENTED***: Strings
 
 ***NOT IMPLEMENTED***: Nullable values (or corresponding adt, Option/Maybe)
-<code><pre>
+<pre>
 Char | Integer | Double | Bool | String | VariantValue
 
 where VariantValue is:
     (<b>type</b>::)? <b>variant_name</b> ( [ Value [, ...] ] )
-</code></pre>
+</pre>
