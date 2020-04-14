@@ -125,7 +125,6 @@ DELETE FROM <b>table</b>
 </pre>
 
 ### Drop
-***NOT IMPLEMENTED***
 <pre>
 DROP TABLE <b>table</b>
 </pre>
