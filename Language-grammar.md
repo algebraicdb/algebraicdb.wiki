@@ -67,12 +67,20 @@ where <b>item</b> can be one of:
 
 
 
+## Pattern
+Destructure a value (for example in a WHERE clause).
+<pre>
+_ | <b>identifier</b> | Char | Integer | Bool | Double |
+[ <b>type</b> :: ] <b>variant_name</b> ( [ Pattern [, ...] ] )
+</pre>
+
+
 ## Expression
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
 
 ***NOT IMPLEMENTED***: Expression AS identifier
 <pre>
-  { <b>identifier</b> | Value | ( Expression ) | Expression Operator Expression }
+{ <b>identifier</b> | Value | ( Expression ) | Expression Operator Expression }
 </pre>
 <!--
 ```
@@ -102,21 +110,21 @@ Expr -> Expr1
 ```
 -->
 
-### Operator
+## Operator
 ***NOT IMPLEMENTED***: + -
 ```
 { = | != | < | <= | > | >= | + | - | AND | OR }
 ```
 
 
-### Insert
+## Insert
 Insert rows into a table.
 <pre>
 INSERT INTO <b>table</b> [ (<b>column_name</b> [, ...]) ]
     { Select | VALUES { ( Expression [, ...] ) [, ...] } }
 </pre>
 
-### Delete
+## Delete
 ***NOT IMPLEMENTED***
 <!-- Update -> DELETE FROM Ident WhereClause? -->
 <pre>
@@ -124,12 +132,12 @@ DELETE FROM <b>table</b>
     [ WHERE { { Expr | <b>column_name</b> : Pattern } [, ...] } ]
 </pre>
 
-### Drop
+## Drop
 <pre>
 DROP TABLE <b>table</b>
 </pre>
 
-### Update
+## Update
 ***NOT IMPLEMENTED***
 <!-- Update -> UPDATE Ident SET Comma<Ass> WhereClause? -->
 Update rows in a table.
@@ -139,13 +147,31 @@ UPDATE <b>table</b> SET
     [ WHERE { Expr | <b>column_name</b> : Pattern } [, ...] ]
 </pre>
 
+## CreateType
+<!--
+CreateType: CreateType<'input> = {
+    CREATE TYPE
+        <name:Spanned<Ident>>
+        AS VARIANT
+        "{" <variants:Comma<VarDef>> "}"
+        => CreateType::Variant {
+            name, variants
+        },
+}
+-->
+<pre>
+CREATE TYPE <b>name</b> AS VARIANT { [ VarDef [, ...] ] }
 
-### CreateTable
+where VarDef is:
+    <b>variant_name</b> ( [ type [, ...] ] )
+</pre>
+
+## CreateTable
 <pre>
 CREATE TABLE <b>table_name</b> ( [ <b>column_name</b> <b>type</b> [, ...] ] )
 </pre>
 
-### Value
+## Value
 ***NOT IMPLEMENTED***: Strings
 
 ***NOT IMPLEMENTED***: Nullable values (or corresponding adt, Option/Maybe)
