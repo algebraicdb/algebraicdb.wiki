@@ -12,11 +12,11 @@ A database query.
 ***NOT IMPLEMENTED***: where expression is not just an ident
 
 Retrieve rows from a source, such as a table.
-```
-SELECT { { row | reference | value } [ AS identifier ] [, ...] }  
-    [ FROM {table, select, join} ]
-    [ WHERE {expression | identifier: pattern} [, ...] ]
-```
+<pre><code>
+SELECT { { Expression } [ AS <b>identifier</b> ] [, ...] }  
+    [ FROM { <b>table</b>, Select, Join} ]
+    [ WHERE { Expression | <b>identifier</b>: Pattern } [, ...] ]
+</code></pre>
 
 <!--
 Select -> SELECT Comma<Expr> (FROM SelectFrom)? WhereClause?
@@ -50,15 +50,15 @@ RIGHT JOIN table;
 
 ## Join
 Combine rows from multiple tables
-```
-item JoinType item
-    [ ON expression ]
+<pre><code>
+<b>item</b> JoinType <b>item</b>
+    [ ON Expression ]
 
-where item can be one of:
-    identifier
-    select
-    join
-```
+where <b>item</b> can be one of:
+    <b>identifier</b>
+    Select
+    Join
+</code></pre>
 
 ## JoinType
 ***NOT IMPLEMENTED***: Everything except inner joins
@@ -70,11 +70,10 @@ where item can be one of:
 ## Expression
 ***NOT IMPLEMENTED***: identifier.identifier, e.g. table.column
 
-***NOT IMPLEMENTED***: expression AS identifier
-```
-  { value | identifier | ( expression ) |
-    expression operator expression }
-```
+***NOT IMPLEMENTED***: Expression AS identifier
+<code><pre>
+  { <b>identifier</b> | Value | ( Expression ) | Expression Operator Expression }
+</code></pre>
 <!--
 ```
 Expr3 -> Ident
@@ -112,51 +111,49 @@ Expr -> Expr1
 
 ### Insert
 Insert rows into a table.
-```
-INSERT INTO table [ (column_name [, ...]) ]
-    { Select | VALUES { ( expression [, ...] ) [, ...] } }
-```
+<code><pre>
+INSERT INTO <b>table</b> [ (<b>column_name</b> [, ...]) ]
+    { Select | VALUES { ( Expression [, ...] ) [, ...] } }
+</code></pre>
 
 ### Delete
 ***NOT IMPLEMENTED***
 <!-- Update -> DELETE FROM Ident WhereClause? -->
 
-Delete rows from a table.
-```
-DELETE FROM table
-    [ WHERE { { Expr | column_name : Pattern } [, ...] } ]
-```
+<code><pre>
+DELETE FROM <b>table</b>
+    [ WHERE { { Expr | <b>column_name</b> : Pattern } [, ...] } ]
+</code></pre>
 
 ### Drop
 ***NOT IMPLEMENTED***
-```
-DROP TABLE table
-```
+<code><pre>
+DROP TABLE <b>table</b>
+</code></pre>
 
 ### Update
 ***NOT IMPLEMENTED***
 <!-- Update -> UPDATE Ident SET Comma<Ass> WhereClause? -->
 Update rows in a table.
-```
-UPDATE table SET
-    { column_name = Expr [, ...] }
-    [ WHERE { Expr | column_name : Pattern } [, ...] ]
-
-```
+<code><pre>
+UPDATE <b>table</b> SET
+    { <b>column_name</b> = Expr [, ...] }
+    [ WHERE { Expr | <b>column_name</b> : Pattern } [, ...] ]
+</code></pre>
 
 
 ### CreateTable
-```
-CREATE TABLE table_name ( [ column_name type [, ...] ] )
-```
+<code><pre>
+CREATE TABLE <b>table_name</b> ( [ <b>column_name</b> <b>type</b> [, ...] ] )
+</code></pre>
 
 ### Value
 ***NOT IMPLEMENTED***: Strings
 
 ***NOT IMPLEMENTED***: Nullable values (or corresponding adt, Option/Maybe)
-```
-Char | Integer | Double | Bool | Str | VariantValue
+<code><pre>
+Char | Integer | Double | Bool | String | VariantValue
 
 where VariantValue is:
-    (type::)? variant_name ( [ Value [, ...] ] )
-```
+    (<b>type</b>::)? <b>variant_name</b> ( [ Value [, ...] ] )
+</code></pre>
