@@ -7,7 +7,7 @@ A database query.
 ```
 
 ## Select
-***NOT IMPLEMENTED***: SELECT value, AS identifier
+***NOT IMPLEMENTED***: SELECT value AS identifier
 
 ***NOT IMPLEMENTED***: where expression is not just an ident
 
