@@ -70,8 +70,11 @@ where <b>item</b> can be one of:
 ## Pattern
 Destructure a value (for example in a WHERE clause).
 <pre>
-_ | <b>identifier</b> | Char | Integer | Bool | Double |
+_ | <b>identifier</b> | PrimitiveValue |
 [ <b>type</b> :: ] <b>variant_name</b> ( [ Pattern [, ...] ] )
+
+where PrimitiveValue is:
+    Char | Integer | Bool | Double
 </pre>
 
 
