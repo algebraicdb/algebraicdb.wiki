@@ -182,5 +182,5 @@ CREATE TABLE <b>table_name</b> ( [ <b>column_name</b> <b>type</b> [, ...] ] )
 Char | Integer | Double | Bool | String | VariantValue
 
 where VariantValue is:
-    (<b>type</b>::)? <b>variant_name</b> ( [ Value [, ...] ] )
+    [ <b>type</b> :: ] <b>variant_name</b> ( [ Value [, ...] ] )
 </pre>
