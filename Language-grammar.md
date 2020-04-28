@@ -11,9 +11,11 @@ A database query.
 
 ***NOT IMPLEMENTED***: SELECT Expr (where Expr is not just an ident)
 
+***NOT IMPLEMENTED***: SELECT *
+
 Retrieve rows from a source, such as a table.
 <pre>
-SELECT { Expression [ AS <b>identifier</b> ] [, ...] }  
+SELECT [ * | Expression [ AS <b>identifier</b> ] [, ...] ]  
     [ FROM { <b>table</b>, Select, Join } ]
     [ WHERE { Expression | <b>identifier</b>: Pattern } [, ...] ]
 </pre>
