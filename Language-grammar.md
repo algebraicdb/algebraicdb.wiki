@@ -14,7 +14,7 @@ A database query.
 Retrieve rows from a source, such as a table.
 <pre>
 SELECT { Expression [ AS <b>identifier</b> ] [, ...] }  
-    [ FROM { <b>table</b>, Select, Join} ]
+    [ FROM { <b>table</b>, Select, Join } ]
     [ WHERE { Expression | <b>identifier</b>: Pattern } [, ...] ]
 </pre>
 
