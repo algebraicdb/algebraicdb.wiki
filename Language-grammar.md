@@ -9,7 +9,7 @@ A database query.
 ## Select
 ***NOT IMPLEMENTED***: SELECT value AS identifier
 
-***NOT IMPLEMENTED***: where expression is not just an ident
+***NOT IMPLEMENTED***: SELECT Expr (where Expr is not just an ident)
 
 Retrieve rows from a source, such as a table.
 <pre>
